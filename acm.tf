@@ -14,7 +14,8 @@ module "acm" {
   create_route53_records = false
   wait_for_validation    = false
 
-  key_algorithm = var.acm_key_algorithm
+  key_algorithm     = var.acm_key_algorithm
+  validation_method = var.validation_method
 
   domain_name               = length(local.acm_domains) > 0 ? local.acm_domains[0].domain : ""
   subject_alternative_names = length(local.acm_domains) > 0 ? concat([format("*.%s", join(".", slice(local.domain_parts, 0, length(local.domain_parts))))]) : []
