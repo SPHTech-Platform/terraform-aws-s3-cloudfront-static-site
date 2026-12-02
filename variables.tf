@@ -289,6 +289,17 @@ variable "domains" {
   default = {}
 }
 
+variable "validation_method" {
+  description = "Validation method for the ACM certificate. DNS or EMAIL. Required by terraform-aws-modules/acm >= 6.0, which defaults it to null (no validation)."
+  type        = string
+  default     = "DNS"
+
+  validation {
+    condition     = contains(["DNS", "EMAIL"], var.validation_method)
+    error_message = "validation_method must be one of DNS or EMAIL."
+  }
+}
+
 variable "acm_key_algorithm" {
   description = "ACM certificate algorithm"
   type        = string
