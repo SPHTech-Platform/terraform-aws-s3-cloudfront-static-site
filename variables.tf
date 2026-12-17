@@ -335,3 +335,21 @@ variable "prefix" {
   type        = string
   default     = ""
 }
+
+variable "cache_policy_id" {
+  description = "ID of a CloudFront cache policy to attach to the default cache behavior. When null, the AWS managed `Managed-CachingOptimized` policy is used."
+  type        = string
+  default     = null
+}
+
+variable "origin_request_policy_id" {
+  description = "ID of a CloudFront origin request policy to attach to the default cache behavior. When null, the AWS managed `Managed-CORS-S3Origin` policy is used."
+  type        = string
+  default     = null
+}
+
+variable "response_headers_policy_id" {
+  description = "ID of a CloudFront response headers policy to attach to the default cache behavior. When null, the AWS managed `Managed-SecurityHeadersPolicy` policy is used."
+  type        = string
+  default     = null
+}
