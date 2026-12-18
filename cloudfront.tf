@@ -44,9 +44,9 @@ module "cdn" {
 
     use_forwarded_values = false
 
-    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.this.id
-    origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.this.id
-    cache_policy_id            = data.aws_cloudfront_cache_policy.this.id
+    response_headers_policy_id = coalesce(var.response_headers_policy_id, data.aws_cloudfront_response_headers_policy.this.id)
+    origin_request_policy_id   = coalesce(var.origin_request_policy_id, data.aws_cloudfront_origin_request_policy.this.id)
+    cache_policy_id            = coalesce(var.cache_policy_id, data.aws_cloudfront_cache_policy.this.id)
 
     function_association = var.create_associate_function ? {
       viewer-request = {
